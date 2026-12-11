@@ -1,17 +1,15 @@
 [theme]
-primaryColor = "#ff4d4d"
-backgroundColor = "#0a0a0a"
-secondaryBackgroundColor = "#121212"
-textColor = "#e0e0e0"
+base = "dark"
+primaryColor = "#e3c98d"
+backgroundColor = "#101012"
+secondaryBackgroundColor = "#1b1b1e"
+textColor = "#eeece6"
 font = "sans serif"
 
 [server]
-enableCORS = true
+maxUploadSize = 24
 enableXsrfProtection = true
-maxUploadSize = 100
+enableCORS = true
 
 [browser]
 gatherUsageStats = false
-
-[deprecation]
-# showPyplotGlobalUse = false 

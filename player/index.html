@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive tablature</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <main hidden>
+      <section class="transport">
+        <button id="play" aria-label="Play" title="Play or pause">▶</button>
+        <div id="timeline">
+          <svg viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+            <path id="wave" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+          <input
+            id="seek"
+            type="range"
+            min="0"
+            value="0"
+            step=".001"
+            aria-label="Seek in recording"
+          />
+        </div>
+        <span id="clock"></span>
+        <select id="speed" aria-label="Playback speed">
+          <option value="1">1×</option>
+          <option value=".75">¾×</option>
+          <option value=".5">½×</option>
+        </select>
+      </section>
+      <div class="row sources">
+        <div class="group">
+          <button id="source" aria-pressed="true">Recording</button>
+          <button id="synth" aria-pressed="false">Tab</button>
+        </div>
+        <span id="count"></span>
+        <div class="group">
+          <button id="prev" aria-label="Previous notes">←</button>
+          <button id="next" aria-label="Next notes">→</button>
+        </div>
+      </div>
+      <div id="staff" role="group" aria-label="Tablature, high string first"></div>
+      <div class="row editor">
+        <span id="pitch" aria-live="polite"></span>
+        <div id="alternates" class="group" aria-label="String and fret" role="group"></div>
+        <div class="group tools">
+          <button id="down" aria-label="Lower by one semitone" title="Lower by one semitone">
+            −
+          </button>
+          <button id="up" aria-label="Raise by one semitone" title="Raise by one semitone">
+            +
+          </button>
+          <button id="remove">Remove</button>
+          <button id="undo">Undo</button>
+        </div>
+      </div>
+      <p id="hint">
+        Select a number to hear it. Pick another string or use − and + to correct the pitch.
+      </p>
+      <audio id="audio" preload="auto"></audio>
+    </main>
+    <script src="player.js"></script>
+  </body>
+</html>
