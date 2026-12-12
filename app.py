@@ -18,8 +18,14 @@ player = components.declare_component(
     "tab_player", path=str(Path(__file__).parent / "player")
 )
 
-st.markdown(
-    """
+folio = st.context.is_embedded and st.query_params.get("view") == "folio"
+if folio:
+    assets = Path(__file__).parent
+    st.html("<style>" + (assets / "folio.css").read_text() + "</style>")
+    components.html((assets / "folio.html").read_text(), height=0)
+else:
+    st.markdown(
+        """
 <style>
 .stMainBlockContainer {max-width: 1060px; padding: 3.4rem 4% 2.5rem;}
 [data-testid="stHeader"] {background: transparent; height: 2rem;}
@@ -33,8 +39,8 @@ h1 {font: 400 clamp(2.4rem,6vw,3.8rem)/1.08 "Iowan Old Style",Palatino,Georgia,s
 @media(max-width:640px){.stMainBlockContainer{padding-top:2.8rem;}
 [data-testid=stHorizontalBlock] {gap:.45rem;}}
 </style>""",
-    unsafe_allow_html=True,
-)
+        unsafe_allow_html=True,
+    )
 
 
 def player_args(audio):
@@ -50,8 +56,9 @@ def player_args(audio):
 
 
 def run():
-    st.title("Tab Gener8or", anchor=False)
-    st.caption("Transcribe a solo guitar or bass line, one note at a time.")
+    if not folio:
+        st.title("Tab Gener8or", anchor=False)
+        st.caption("Transcribe a solo guitar or bass line, one note at a time.")
     source, instrument, register = st.columns([1.45, 1, 1])
     mode = source.segmented_control(
         "Recording",
@@ -112,6 +119,7 @@ def run():
         peaks=analysis["peaks"],
         notes=original,
         tuning=tuning,
+        folio=folio,
         sample=mode == "Example",
         score_id=f"{key}-{tuning}-{center}",
         key=f"score-{key}-{tuning}-{center}",
@@ -141,9 +149,10 @@ def run():
         on_click="ignore",
         width="stretch",
     )
-    st.caption(
-        "Changing the recording, instrument or hand position starts a fresh tab. Download your edits first."
-    )
+    if not folio or result != original:
+        st.caption(
+            "Changing the recording, instrument or hand position starts a fresh tab. Download your edits first."
+        )
     with st.expander("How the notes land on the strings"):
         st.write(
             "Spotify’s Basic Pitch estimates which notes are sounding. A second pitch check measures the vibration in the recording. The app follows one line and looks for fresh attacks, including repeated notes."

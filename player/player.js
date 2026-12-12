@@ -265,6 +265,7 @@ window.addEventListener("message", (e) => {
   selected = 0;
   historyStack.length = 0;
   args = e.data.args;
+  document.documentElement.classList.toggle("folio", !!args.folio);
   notes = args.notes.map((n, index) => ({ ...n, index }));
   $("seek").max = args.duration;
   $("wave").setAttribute(
@@ -273,7 +274,7 @@ window.addEventListener("message", (e) => {
       .map((v, i) => "M" + (i * 2 + 1) + " " + (35 - 34 * v) + "v" + (68 * v + 0.4))
       .join(""),
   );
-  $("source").textContent = args.sample ? "Example" : "Recording";
+  $("source").textContent = args.folio ? "Original" : args.sample ? "Example" : "Recording";
   document.querySelector("main").hidden = false;
   loadAudio(false);
   render();
