@@ -264,3 +264,39 @@ p {
     font-size: 12px;
   }
 }
+
+@font-face {
+  font-family: Geist;
+  src: url("./geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root.folio {
+  font-family: Geist, system-ui, sans-serif;
+  --gold: #e6cd8e;
+  --ink: #f3f2ef;
+  --muted: #acacb0;
+  --rule: #323235;
+}
+@media (prefers-color-scheme: light) {
+  :root.folio {
+    color-scheme: light;
+    --bg: #f8f8f6;
+    --ink: #1d1d1c;
+    --gold: #75540f;
+    --muted: #60605d;
+    --rule: #d8d8d4;
+  }
+  .folio button:enabled:hover, .folio select:hover {background: #ededea;}
+  .folio button[aria-pressed="true"]:not(.note) {background: #ede7d8;}
+  .folio #timeline {color: #686866;}
+}
+.folio .sources button[aria-pressed] {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+}
+.folio .sources button[aria-pressed="true"] {border-color: var(--gold);}
+.folio #play:hover, .folio .note[aria-pressed="true"]:hover {background: var(--gold);}
+.folio #staff {margin-block: 8px 16px;}

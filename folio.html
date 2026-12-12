@@ -1,0 +1,24 @@
+<script>
+  // This zero-height component shares the Streamlit document's origin. Only
+  // layout and colour mode cross the boundary to the website.
+  const app = parent.document.querySelector(".stMainBlockContainer");
+  const root = parent.document.documentElement;
+  window.addEventListener("message", ({ source, data }) => {
+    if (source !== top || data?.type !== "tab-gener8or:theme") return;
+    root.dataset.folio = data.dark ? "dark" : "light";
+  });
+
+  if (app) {
+    const observer = new parent.ResizeObserver(() => {
+      // Include the Cloud wrapper's footer when it surrounds the app.
+      const wrapper = parent.frameElement;
+      const extra = wrapper ? Math.max(0, parent.parent.innerHeight - wrapper.offsetHeight) : 0;
+      top.postMessage({
+        type: "tab-gener8or:resize",
+        height: Math.ceil(app.getBoundingClientRect().height + extra) + 2,
+      }, "*");
+    });
+    observer.observe(app);
+    window.addEventListener("pagehide", () => observer.disconnect());
+  }
+</script>
